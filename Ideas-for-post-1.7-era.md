@@ -5,6 +5,4 @@
 1. Switch from GLEW to https://github.com/anholt/libepoxy
 
 # Rendering
-1. [Simulate warped space around compact objects](https://github.com/CelestiaProject/Celestia/issues/461)
-
-Maybe this could go [here](https://en.wikibooks.org/wiki/Celestia)? -- SevenSpheres (not sure how else to comment)
+1. [Simulate gravitational lensing](https://github.com/CelestiaProject/Celestia/issues/461)
