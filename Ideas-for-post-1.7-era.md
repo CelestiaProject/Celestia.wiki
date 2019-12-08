@@ -7,6 +7,8 @@
 # Rendering
 1. [Simulate gravitational lensing](https://github.com/CelestiaProject/Celestia/issues/461)
 2. [Improve galaxy and globular rendering](https://github.com/CelestiaProject/Celestia/issues/544)
+3. Support rogue planets (not tied to barycenters)
+4. [Support rings (disks) for stars](https://github.com/CelestiaProject/Celestia/issues/564)
 
 # Addons
 1. [Allow reloading addon files](https://github.com/CelestiaProject/Celestia/issues/531)
