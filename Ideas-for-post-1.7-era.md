@@ -10,7 +10,7 @@
 3. Support rogue planets (not tied to barycenters)
 4. [Support rings (disks) for stars](https://github.com/CelestiaProject/Celestia/issues/564)
 5. From john71 on the forum:
-> I think a lens flare would be nice,
+> [I think a lens flare would be nice](https://github.com/CelestiaProject/Celestia/issues/567),
 >
 > Also a saturation/brightness feature inside the running program would also help to achieve a more photorealistic view.
 >
