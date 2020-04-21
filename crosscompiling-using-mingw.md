@@ -6,12 +6,35 @@ export RC=i686-w64-mingw32-windres
 
 ```
 ./bootstrap-vcpkg.sh -disableMetrics -useSystemBinaries
-./vcpkg install opengl:x86-mingw glew:x86-mingw freetype:x86-mingw eigen3:x86-mingw fmt:x86-mingw libpng:x86-mingw libjpeg-turbo:x86-mingw lua:x86-mingw
+./vcpkg install opengl:x86-mingw freetype:x86-mingw eigen3:x86-mingw fmt:x86-mingw libpng:x86-mingw libjpeg-turbo:x86-mingw lua:x86-mingw
 ```
 
-edit $vcpkg/installed/x86-mingw/share/glew/glew-targets-{release,debug}.cmake
+`libepoxy` should be installed manually.
 
-lib/glew32.a -> lib/libglew32.a,lib/glew32d.a -> lib/libglew32d.a 
+cross.txt:
+```
+[binaries]
+c = '/usr/bin/i686-w64-mingw32-gcc'
+cpp = '/usr/bin/i686-w64-mingw32-cpp'
+ar = '/usr/bin/i686-w64-mingw32-ar'
+strip = '/usr/bin/i686-w64-mingw32-strip'
+pkgconfig = '/usr/bin/i686-w64-mingw32-pkg-config'
+exe_wrapper = 'wine'
+
+[properties]
+root = '/usr/i686-w64-mingw32'
+c_args = [ '-pipe', '-Wp,-D_FORTIFY_SOURCE=2', '-fexceptions', '--param=ssp-buffer-size=4', '-I/usr/i686-w64-min
+c_link_args = [ '-L/usr/i686-w64-mingw32/lib' ]
+
+[host_machine]
+system = 'windows'
+cpu_family = 'x86'
+cpu = 'i686'
+endian = 'little'
+```
+```
+meson --cross-file cross.txt meson --buildtype=release --default-library=static --prefix=build/
+```
 
 ```
 cmake -S$PWD -B/tmp/mingw -G Ninja \
