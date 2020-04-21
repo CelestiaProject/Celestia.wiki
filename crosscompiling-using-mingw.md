@@ -14,5 +14,16 @@ edit $vcpkg/installed/x86-mingw/share/glew/glew-targets-{release,debug}.cmake
 lib/glew32.a -> lib/libglew32.a,lib/glew32d.a -> lib/libglew32d.a 
 
 ```
-cmake -S$PWD -B/tmp/mingw -G Ninja -DCMAKE_BUILD_TYPE=Release -DENABLE_SPICE=OFF -DENABLE_TTF=ON -DENABLE_QT=OFF -DENABLE_WIN=ON -DENABLE_NLS=OFF -DCMAKE_SYSTEM_NAME=Windows -DVCPKG_TARGET_TRIPLET=x86-mingw -DCMAKE_FIND_USE_CMAKE_SYSTEM_PATH=OFF -DCMAKE_TOOLCHAIN_FILE=$vcpkg/scripts/buildsystems/vcpkg.cmake
+cmake -S$PWD -B/tmp/mingw -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DENABLE_SPICE=OFF \
+  -DENABLE_TTF=OFF \
+  -DENABLE_QT=OFF \
+  -DENABLE_WIN=ON \
+  -DENABLE_NLS=ON \
+  -DCMAKE_SYSTEM_NAME=Windows \
+  -DCMAKE_PREFIX_PATH=$libepoxy \
+  -DVCPKG_TARGET_TRIPLET=x86-mingw \
+  -DCMAKE_FIND_USE_CMAKE_SYSTEM_PATH=OFF \
+  -DCMAKE_TOOLCHAIN_FILE=$vcpkg/scripts/buildsystems/vcpkg.cmake
 ```
