@@ -20,6 +20,11 @@ Spectral type consists of 4 values packed into a 16 bit integer, every value has
 | F | E | D | C | B | A | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |\4. Star type|\4. Spectral type |\4. Subclass |\4. Luminosity class |
 
+In case of DB version 0200h star and spectral types have different width:
+
+| F | E | D | C | B | A | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|\3. Star type|\5. Spectral type |\4. Subclass |\4. Luminosity class |
+
 We have 4 star types, 24 spectral types (0 - 15 are Normal stars, 16 - 23 are White dwarves), 10 subclasses, 8 luminosity classes. In case of White dwarves a value written is (value & 0xf).
 
 So current database doesn't support addition of new Normal stars.
