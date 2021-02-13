@@ -64,15 +64,19 @@ Luminosity class is used if StarType is NormalStar. In this case it can be:
     enum LuminosityClass
     {
         Lum_Unknown = 0,
-        Lum_Ia0     = 1,
-        Lum_Ia      = 2,
-        Lum_Ib      = 3,
-        Lum_II      = 4,
-        Lum_III     = 5,
-        Lum_IV      = 6,
-        Lum_V       = 7,
-        Lum_VI      = 8,
-        Lum_VII     = 9,
+        Lum_Ia0     = 1,  // Ia-0 hypergiants or extremely luminous supergiants
+        Lum_Ia      = 2,  // luminous supergiants
+        Lum_Iab     = 3,  // supergiants
+        Lum_Ib      = 4,  // less luminous supergiants
+        Lum_II      = 5,  // bright giants
+        Lum_III     = 6,  // giants
+        Lum_IV      = 7,  // subgiants
+        Lum_Va      = 8,  // extremely luminous dwarfs
+        Lum_Vab     = 9,  // luminous dwarfs
+        Lum_Vb      = 10, // normal dwarfs
+        Lum_Vz      = 11, // lower main sequence dwarfs
+        Lum_VI      = 12, // sub main sequence dwarfs
+/*        Lum_VII     = 13, // white dwarfs */
     };
 </code></pre>
 
