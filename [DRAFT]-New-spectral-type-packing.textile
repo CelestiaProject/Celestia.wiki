@@ -1,9 +1,4 @@
-Current format:
-
-| F | E | D | C | B | A | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
-|\4. Star type|\4. Spectral type |\4. Subclass |\4. Luminosity class |
-
-Proposed format:
+Proposed format inherits the current layout:
 
 | F | E | D | C | B | A | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
 |\4. Star type|\4. Spectral type |\4. Subclass |\4. Luminosity class |
