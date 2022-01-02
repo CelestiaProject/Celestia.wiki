@@ -5,7 +5,7 @@ Letter = greek letter, [A - Q], [a - z] excluding j & v
 Constellation = full name, abbreviation
 ```
 
-# Flamsteed`
+# Flamsteed
 ```
 Designation = Number Constellation
 ```
