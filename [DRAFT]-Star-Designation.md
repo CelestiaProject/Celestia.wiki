@@ -12,7 +12,7 @@ Designation = Number Constellation
 
 # Variable star
 ```
-Designation = Bayer, R-Z, Letter1Letter2, VCounter
+Designation = Bayer, [R-Z, Letter1Letter2, VCounter] Constellation
 Letter1 = [A - Z] excluding J
 Letter2 = [Letter1 - Z] excluding J
 VCounter = V[335 - ...]
