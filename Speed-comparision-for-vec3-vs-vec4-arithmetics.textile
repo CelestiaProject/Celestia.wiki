@@ -8,12 +8,14 @@ Three mods were tested:
 | 3 -> 4 -> | Both stored as *vec3* but for calculation converted to vec4 |
 
 The test program was compiled in 2 modes for ARM64 (Oracle cloud VM):
-# -O2 
+# -O2
+# -O3
 # -O3 -march=native
 
 And in 4 modes for Intel (i5 mobile 8th gen):
 # -O2
 # -O2 -msse
+# -O3
 # -O3 -march=native -msse4
 # -O3 -march=native -mavx
 
@@ -21,11 +23,13 @@ Results (ms):
 
 | CPU   | Optimization             | 4 -> 4   | 4 -> 3   | 3 -> 3   | 3 -> 4 -> 3 |
 | ARM   | -O2                      | 15050.80 | 10115.40 |  9513.18 | 10185.00    |
-|       | -O3 -march=native        |  7768.69 |  8082.59 |  8366.02 | 8818.15     |
-| Intel | -O2                      | 10093.30 | 10476.60 | 10367.00 | 10387.4     |
-|       | -O2 -msse                |  9992.38 | 10496.80 | 10416.40 | 10426.1     |
-|       | -O3 -march=native -msse4 |  9522.09 | 10475.90 | 11250.10 | 11687.2     |
-|       | -O3 -march=native -mavx  |  9515.35 | 10484.40 | 11100.40 | 11623.7     |
+|       | -O3                      |  7760.55 |  8150.00 |  8403.77 |  8846.66    |
+|       | -O3 -march=native        |  7768.69 |  8082.59 |  8366.02 |  8818.15    |
+| Intel | -O2                      | 10093.30 | 10476.60 | 10367.00 | 10387.40    |
+|       | -O2 -msse                |  9992.38 | 10496.80 | 10416.40 | 10426.10    |
+|       | -O3                      |  9711.28 | 11479.80 | 11213.50 | 11108.90    |   
+|       | -O3 -march=native -msse4 |  9522.09 | 10475.90 | 11250.10 | 11687.20    |
+|       | -O3 -march=native -mavx  |  9515.35 | 10484.40 | 11100.40 | 11623.70    |
 
 Conclusion:
 # For code targeting new hardware with heavy optimizations and vector extensions enabled prefer *vec4* and then convert to vec3 if required. Generic ARM64 prefers vec3.
