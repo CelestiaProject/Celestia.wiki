@@ -2,9 +2,9 @@ The code in comparison is based on galaxy.cpp (point to quad conversion in rende
 
 Three mods were tested:
 
-| 4 - 4 | Both Blob::position and GalaxyVertex::position are *vec4*, all calculations done using vec4 |
-| 3 - 3 | Both Blob::position and GalaxyVertex::position are *vec3*, all calculations done using vec4 |
-| 4 - 3 | Blob::position is *vec4*, GalaxyVertex::position is *vec3*, calculations done using vec4 results then stored to vec3 |
+| 4 -> 4 | Both Blob::position and GalaxyVertex::position are *vec4*, all calculations done using vec4 |
+| 3 -> 3 | Both Blob::position and GalaxyVertex::position are *vec3*, all calculations done using vec4 |
+| 4 -> 3 | Blob::position is *vec4*, GalaxyVertex::position is *vec3*, calculations done using vec4 results then stored to vec3 |
 
 The test program was compiled in 2 modes for ARM64 (Oracle cloud VM):
 # -O2 
@@ -18,7 +18,7 @@ And in 4 modes for Intel (i5 mobile 8th gen):
 
 Results (ms):
 
-| CPU   | Optimization             | 4 - 4    | 4 - 3    | 3 - 3    |
+| CPU   | Optimization             | 4 -> 4   | 4 -> 3   | 3 -> 3   |
 | ARM   | -O2                      | 15050.80 | 10115.40 |  9513.18 |
 |       | -O3 -march=native        |  7768.69 |  8082.59 |  8366.02 |
 | Intel | -O2                      | 10093.30 | 10476.60 | 10367.00 |
