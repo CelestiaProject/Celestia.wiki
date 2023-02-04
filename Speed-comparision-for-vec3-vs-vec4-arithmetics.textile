@@ -2,10 +2,10 @@ The code in comparison is based on galaxy.cpp (point to quad conversion in rende
 
 Three mods were tested:
 
-| 4 -> 4    | Both Blob::position and GalaxyVertex::position are *vec4*, all calculations done using vec4 |
-| 3 -> 3    | Both Blob::position and GalaxyVertex::position are *vec3*, all calculations done using vec4 |
-| 4 -> 3    | Blob::position is *vec4*, GalaxyVertex::position is *vec3*, calculations done using vec4 results then stored to vec3 |
-| 3 -> 4 -> | Both stored as *vec3* but for calculation converted to vec4 |
+| 4 -> 4      | Both Blob::position and GalaxyVertex::position are *vec4*, all calculations done using vec4 |
+| 3 -> 3      | Both Blob::position and GalaxyVertex::position are *vec3*, all calculations done using vec4 |
+| 4 -> 3      | Blob::position is *vec4*, GalaxyVertex::position is *vec3*, calculations done using vec4 results then stored to vec3 |
+| 3 -> 4 -> 3 | Both stored as *vec3* but for calculation converted to vec4 |
 
 The test program was compiled in 2 modes for ARM64 (Oracle cloud VM):
 # -O2
@@ -27,7 +27,7 @@ Results (ms):
 |       | -O3 -march=native        |  7768.69 |  8082.59 |  8366.02 |  8818.15    |
 | Intel | -O2                      | 10093.30 | 10476.60 | 10367.00 | 10387.40    |
 |       | -O2 -msse                |  9992.38 | 10496.80 | 10416.40 | 10426.10    |
-|       | -O3                      |  9711.28 | 11479.80 | 11213.50 | 11108.90    |   
+|       | -O3                      |  9711.28 | 11479.80 | 11213.50 | 11108.90    |
 |       | -O3 -march=native -msse4 |  9522.09 | 10475.90 | 11250.10 | 11687.20    |
 |       | -O3 -march=native -mavx  |  9515.35 | 10484.40 | 11100.40 | 11623.70    |
 
