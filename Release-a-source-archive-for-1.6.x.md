@@ -13,6 +13,7 @@ tar cJf celestia-$VERSION.tar.xz \
     --exclude-vcs \
     --exclude=autom4te.cache \
     --exclude=.git \
+    --exclude=.github \
     --owner=root \
     --group=root \
     --transform "s/^celestia-1.6/celestia-$VERSION/" \
