@@ -12,7 +12,6 @@ tar cJf celestia-$VERSION.tar.xz \
     --exclude-backups \
     --exclude-vcs \
     --exclude=autom4te.cache \
-    --exclude-vcs-ignores \
     --exclude=.git \
     --owner=root \
     --group=root \
