@@ -16,6 +16,7 @@ tar cJf celestia-$VERSION.tar.xz \
     --exclude=.github \
     --owner=root \
     --group=root \
+    --dereference \
     --transform "s/^celestia-1.6/celestia-$VERSION/" \
     celestia-1.6/
 ```
